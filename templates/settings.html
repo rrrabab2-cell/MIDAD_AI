@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="{{ user_settings.language }}" dir="{% if user_settings.language == 'ar' %}rtl{% else %}ltr{% endif %}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if user_settings.language == 'ar' %}إعدادات مِداد{% else %}MIDAD Settings{% endif %}</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            font-family: Tahoma, Arial, sans-serif;
+            background: #f5f7f5;
+            color: #26352d;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 35px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+            transition: background 0.3s;
+        }
+
+        h1 {
+            color: #347653;
+            margin-bottom: 8px;
+        }
+
+        .description {
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .section {
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 15px;
+            background: white;
+            color: #26352d;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: #347653;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #286344;
+        }
+
+        .brand {
+            text-align: center;
+            font-size: 30px;
+            font-weight: bold;
+            color: #347653;
+            margin-bottom: 25px;
+        }
+
+        /* ===== الوضع الليلي ===== */
+        body.dark-mode {
+            background: #121212;
+            color: #f5f5f5;
+        }
+
+        body.dark-mode .container {
+            background: #1e1e1e;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.4);
+        }
+
+        body.dark-mode h1,
+        body.dark-mode .brand {
+            color: #6fcf97;
+        }
+
+        body.dark-mode .description {
+            color: #aaa;
+        }
+
+        body.dark-mode .section {
+            border-bottom: 1px solid #333;
+        }
+
+        body.dark-mode select {
+            background: #2c2c2c;
+            color: #f5f5f5;
+            border-color: #444;
+        }
+
+        body.dark-mode button {
+            background: #6fcf97;
+            color: #121212;
+        }
+
+        body.dark-mode button:hover {
+            background: #57b87d;
+        }
+    </style>
+</head>
+<body class="{% if user_settings.theme == 'dark' %}dark-mode{% endif %}">
+    <div class="container">
+        <div class="brand">مِداد</div>
+
+        <h1>
+            {% if user_settings.language == 'ar' %}
+                الإعدادات
+            {% else %}
+                Settings
+            {% endif %}
+        </h1>
+
+        <p class="description">
+            {% if user_settings.language == 'ar' %}
+                اضبط إعدادات التطبيق بما يناسب تفضيلاتك.
+            {% else %}
+                Customize the application according to your preferences.
+            {% endif %}
+        </p>
+
+        <!-- نموذج اللغة -->
+        <form method="POST" action="{% url 'change_language' %}">
+            {% csrf_token %}
+
+            <div class="section">
+                <label for="language">
+                    {% if user_settings.language == 'ar' %}
+                        لغة التطبيق
+                    {% else %}
+                        Application Language
+                    {% endif %}
+                </label>
+
+                <select name="language" id="language">
+                    <option value="ar" {% if user_settings.language == 'ar' %}selected{% endif %}>
+                        العربية
+                    </option>
+                    <option value="en" {% if user_settings.language == 'en' %}selected{% endif %}>
+                        English
+                    </option>
+                </select>
+            </div>
+
+            <button type="submit">
+                {% if user_settings.language == 'ar' %}
+                    حفظ التغييرات
+                {% else %}
+                    Save Changes
+                {% endif %}
+            </button>
+        </form>
+
+        <!-- نموذج المظهر -->
+        <form method="POST" action="{% url 'change_theme' %}">
+            {% csrf_token %}
+
+            <div class="section">
+                <label for="theme">
+                    {% if user_settings.language == 'ar' %}
+                        مظهر التطبيق
+                    {% else %}
+                        Application Theme
+                    {% endif %}
+                </label>
+
+                <select name="theme" id="theme">
+                    <option value="light" {% if user_settings.theme == 'light' %}selected{% endif %}>
+                        {% if user_settings.language == 'ar' %}نهاري{% else %}Light{% endif %}
+                    </option>
+                    <option value="dark" {% if user_settings.theme == 'dark' %}selected{% endif %}>
+                        {% if user_settings.language == 'ar' %}ليلي{% else %}Dark{% endif %}
+                    </option>
+                </select>
+            </div>
+
+            <button type="submit">
+                {% if user_settings.language == 'ar' %}
+                    حفظ المظهر
+                {% else %}
+                    Save Theme
+                {% endif %}
+            </button>
+        </form>
+    </div>
+</body>
+</html>
