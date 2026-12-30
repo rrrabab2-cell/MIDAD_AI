@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مِداد | الصفحة الرئيسية</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Tahoma, Arial, sans-serif;
+            background: #f4f7fb;
+            color: #24334a;
+        }
+
+        header {
+            background: #17365d;
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 70px auto;
+            padding: 30px;
+            text-align: center;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 4px 20px #00000012;
+        }
+
+        h1 {
+            color: #17365d;
+            font-size: 36px;
+        }
+
+        p {
+            line-height: 1.9;
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 25px;
+            background: #17365d;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <strong>مِداد</strong>
+        <a href="{% url 'settings' %}">⚙ الإعدادات</a>
+    </header>
+
+    <main>
+        <h1>مرحبًا بك في مِداد</h1>
+
+        <p>
+            نظام ذكي لإنشاء وإدارة الاختبارات التعليمية،
+            يساعد المعلمين على إعداد الاختبارات
+            وتنظيم الأسئلة بسهولة.
+        </p>
+
+        <a class="button" href="{% url 'settings' %}">
+            إعدادات التطبيق
+        </a>
+    </main>
+
+</body>
+</html>

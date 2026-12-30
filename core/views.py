@@ -6,6 +6,10 @@ from django.utils import translation
 from .models import UserSettings
 
 
+def home(request):
+    return render(request, "home.html")
+
+
 @login_required
 def settings_page(request):
     user_settings, created = UserSettings.objects.get_or_create(
